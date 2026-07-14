@@ -1,0 +1,19 @@
+---
+description: Python and environment standards for this repository
+globs: **/*.py
+alwaysApply: false
+---
+
+# Python standards
+
+- **Python 3.12** is the target runtime. Inspect before installing; do not
+  reinstall Python if a compatible 3.12 already exists.
+- Use **one root virtual environment**: `.venv/` at the repo root. Target its
+  interpreter directly (`.venv/bin/python`) rather than relying on activation.
+- **Never install packages globally.** Install into `.venv` only.
+- `pyproject.toml` is the canonical dependency + config file. Add dependencies
+  there, not in ad-hoc `pip install` calls the learner has to remember.
+- Format/lint with **Ruff**; test with **pytest**.
+- Keep code beginner-readable: clear names, small functions, minimal cleverness.
+- All secrets come from environment variables via `python-dotenv`. API calls to
+  OpenAI happen in the **Python backend only** — never in browser JavaScript.

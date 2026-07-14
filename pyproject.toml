@@ -1,0 +1,50 @@
+[project]
+name = "personal-coding-campaign"
+version = "0.1.0"
+description = "A guided, beginner-friendly coding campaign that turns Cursor into a coding teacher — starting with an AI-powered Japanese conversation app."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kurt" }]
+keywords = ["cursor", "learning", "beginners", "fastapi", "openai", "japanese"]
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+    "openai>=2.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# We use a src-less layout with several independent apps, so don't try to
+# auto-package everything; this repo is run, not distributed as a wheel.
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# A friendly, not-too-strict set for beginners: pyflakes, pycodestyle, isort, pyupgrade.
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]  # long lines are fine in teaching text/strings
+
+[tool.pytest.ini_options]
+# Only the repo-level checks run in the root session. Each app under apps/ or
+# starter/ has its own `app` package, so those are tested from inside their own
+# folder (e.g. `cd apps/japanese_conversation && python -m pytest`).
+testpaths = ["tests"]
+addopts = "-q"

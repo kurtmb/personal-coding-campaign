@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語 Conversation Practice</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Left sidebar: new session, scenarios, history -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>日本語<span>practice</span></h1>
+      </div>
+
+      <button id="new-session-btn" class="new-btn">+ New conversation</button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Scenarios</div>
+        <div id="scenario-list" class="scenario-list"></div>
+      </div>
+
+      <div class="sidebar-section grow">
+        <div class="sidebar-label">History</div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main conversation pane -->
+    <main class="main">
+      <header class="topbar">
+        <div id="scenario-title" class="scenario-title">Pick a scenario to begin</div>
+        <div id="goal-banner" class="goal-banner hidden"></div>
+        <div class="topbar-actions">
+          <button id="summary-btn" class="ghost-btn" disabled>Feedback</button>
+          <button id="restart-btn" class="ghost-btn" disabled>Restart</button>
+          <button id="end-btn" class="ghost-btn" disabled>End</button>
+        </div>
+      </header>
+
+      <div id="chat" class="chat">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-emoji">🍣</div>
+          <p>Choose a scenario on the left and start speaking Japanese.</p>
+          <p class="hint">The app will speak first — then your mic turns on automatically.
+             Tap <b>Send</b> when you're done talking.</p>
+        </div>
+      </div>
+
+      <!-- Bottom mic / send bar -->
+      <footer class="micbar">
+        <div id="mic-status" class="mic-status">
+          <span id="mic-dot" class="mic-dot"></span>
+          <span id="mic-text">Idle</span>
+        </div>
+        <button id="send-btn" class="send-btn" disabled>Send</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Feedback summary modal -->
+  <div id="summary-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Session feedback</h2>
+        <button id="summary-close" class="ghost-btn">Close</button>
+      </div>
+      <div id="summary-content" class="summary-content"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

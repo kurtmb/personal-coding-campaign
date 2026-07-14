@@ -1,0 +1,35 @@
+# --- Secrets (NEVER commit a real key) ---
+.env
+*.key
+*_api_key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# --- Virtual environments (one root .venv for the whole repo) ---
+.venv/
+venv/
+env/
+
+# --- App runtime data ---
+*.sqlite3
+*.db
+**/tts_cache/
+
+# --- Learner progress (local only, never shared) ---
+# Ignore everything under .learning EXCEPT the committed example + explainer.
+.learning/*
+!.learning/README.md
+!.learning/progress.example.json
+
+# --- Internal build scratch (not part of the public project) ---
+plans/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/

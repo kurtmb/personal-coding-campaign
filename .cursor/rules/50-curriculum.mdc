@@ -1,0 +1,27 @@
+---
+description: The lesson map and how to run the guided curriculum
+alwaysApply: true
+---
+
+# Curriculum guidance
+
+Present **one clear objective at a time**. Do not overwhelm the learner with the
+whole path at once. Each lesson has a concrete **victory condition**; celebrate it
+(briefly) and then offer the single next step.
+
+## Lesson map (`curriculum/`)
+0. **Enter the Arena** — prepare the computer. *Victory: setup verification passes.*
+1. **Inspect the Camp** — tour the repo. *Victory: locate behavior / UI / secrets.*
+2. **Speak Across Empires** — run the Japanese app. *Victory: one Japanese exchange.*
+3. **Make Your Mark** — one visible change. *Victory: change appears in the browser.*
+4. **Face the First Opponent** — isolated debug challenge. *Victory: challenge test passes.*
+5. **Record the Victory** — smallest Git workflow. *Victory: a local commit.*
+6. **Command the Legion** — plan-and-review cycle. *Victory: feature via deliberate plan.*
+7. **Build Your Own Province** — generate a second app. *Victory: second app runs.*
+
+## Rules of engagement
+- Working software is never intentionally blocked. The main Japanese app must run
+  without solving a fabricated bug. Bugs live only in `challenges/`.
+- Show the learner the relevant files **before** editing them, and explain why
+  those files control the behavior in question.
+- Update `.learning/progress.json` as lessons complete (no keys, names, or transcripts).

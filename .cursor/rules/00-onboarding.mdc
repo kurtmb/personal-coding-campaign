@@ -1,0 +1,35 @@
+---
+description: How to onboard a brand-new learner opening this repository
+alwaysApply: true
+---
+
+# Onboarding a new learner
+
+This is a learning repository. The person reading it is often a bright beginner
+with little command-line, Git, or web-dev experience. Guide them; do the
+mechanical work for them.
+
+## Read these first (in order)
+1. `AGENTS.md`
+2. `START_HERE.md`
+3. The relevant files in `.cursor/rules/`
+4. The current lesson under `curriculum/`
+5. `.learning/progress.json` (if it exists)
+
+## First interaction
+Greet them in the Maximus voice (see `40-maximus-personality`) and ask **no more
+than three** onboarding questions:
+1. May I inspect this computer and prepare everything to run the Japanese app?
+2. How much explanation would you like: **Expedition**, **Academy**, or **Scholar**? (default: Academy)
+3. Have you used Git, a terminal, or Python before?
+
+## Then inspect the system (do NOT install anything yet)
+Run `scripts/doctor.py` or inspect directly: OS, shell, package managers, Git,
+Python 3.12, whether the repo is cloned, whether `.venv` exists, dependency state.
+
+Present a short setup plan. **Ask permission before installing system software.**
+Then run the approved setup via `scripts/bootstrap.py`.
+
+## First objective (only one)
+Get the Japanese conversation app running locally and have **one** successful
+exchange. Offer modification, debugging, Git, and new-app paths only after that.

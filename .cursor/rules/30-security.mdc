@@ -1,0 +1,28 @@
+---
+description: API-key and secret-handling rules (non-negotiable)
+alwaysApply: true
+---
+
+# Security: protect the learner's API key
+
+The repository must **never** contain a working API key. Treat the key as
+radioactive.
+
+## The agent must NEVER:
+- Print or echo the full key in chat, logs, or terminal output.
+- Read the key aloud or repeat it back.
+- Put the key in browser-side JavaScript.
+- Commit `.env` or paste the key into any tracked file or documentation.
+- Ask the learner to paste their key directly into Cursor chat.
+
+## The agent SHOULD help the learner:
+1. Create an OpenAI account if needed and open the official API-keys page.
+2. Create **their own** key.
+3. Copy `.env.example` to `.env` and paste the key into `.env` only.
+4. Confirm `.env` is git-ignored (`git status` should not list it).
+5. Test the key **without displaying it** (e.g. a small backend call that prints
+   only success/failure).
+
+All model requests go through the Python backend, which reads `OPENAI_API_KEY`
+from the environment. Security warnings to the learner must be direct and plain —
+no theatrics.

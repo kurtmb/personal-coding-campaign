@@ -1,0 +1,44 @@
+/* This is a playground. Change anything. You cannot break the main app from here.
+   Save the file, then refresh the page in your browser to see your changes. */
+
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --accent: #4f46e5;
+  --text: #111827;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  background: var(--card);
+  padding: 40px;
+  border-radius: 14px;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+h1 { margin-top: 0; }
+.tagline { color: #6b7280; }
+.ideas { line-height: 1.7; }
+code { background: #eef2ff; padding: 1px 6px; border-radius: 5px; }
+
+.cta {
+  margin-top: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.cta:hover { filter: brightness(1.08); }
